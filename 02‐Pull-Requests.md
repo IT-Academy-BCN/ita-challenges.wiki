@@ -310,8 +310,6 @@ For general best practices, see the PR Checklist which explains naming, descript
 
 # PR Review Checklist 
 
-### ✅ **Checklist for Approving a Teammate's Pull Request**
-
 This checklist should be used by the person reviewing a pull request before approving it.          
 The goal is to ensure the submitted code is clean, maintainable, and functionally correct, and that it aligns with the user story defined at the beginning of the sprint.
 
@@ -481,7 +479,7 @@ Or break it down into smaller, functional changes that align with the user story
 
 * * *
 
-4\. ✍️ PR Author Self-check (to include in every pull request description)
+### ✅ 4. ✍️ PR Author Self-check (to include in every pull request description)
 --------------------------------------------------------------------------
 
 Before requesting a review, copy and complete the following checklist in your PR description:
