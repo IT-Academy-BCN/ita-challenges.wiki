@@ -1,4 +1,4 @@
-# Create first Branch and first PR (onboarding)
+# **Create first Branch and first PR (onboarding)**
 
 Familiarize yourself with the basic usage of Git and make your first contribution to the project without affecting the rest of the team.
 
