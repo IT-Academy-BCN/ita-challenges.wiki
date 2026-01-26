@@ -70,7 +70,7 @@ Daily stand-ups and remote sessions happen there.
 
 You'll be assessed on a set of criteria during each sprint:
 
-<img width="1471" height="318" alt="image" src="https://github.com/user-attachments/assets/66ca3df8-4d3a-4530-9b68-cdf1f1e08152" />
+<img width="1464" height="329" alt="image" src="https://github.com/user-attachments/assets/5b549bf9-f618-467d-90eb-0b7e713bbd54" />
 
 * * *
 
