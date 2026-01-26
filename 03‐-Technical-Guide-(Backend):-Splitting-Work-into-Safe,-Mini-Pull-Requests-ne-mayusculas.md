@@ -21,7 +21,6 @@ Usamos **feature flags** (OFF por defecto) o **versionado de API** para evitar e
 Este repo es una **API REST** sin terceros. Nuestro trabajo típico:
 - Nuevos endpoints
 - Refactors de endpoints
-- Cambios de modelo/DB compatibles
 
 Trabajamos con dos tipos de PR:
 
