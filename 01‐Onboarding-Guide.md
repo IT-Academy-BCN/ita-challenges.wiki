@@ -70,7 +70,7 @@ Daily stand-ups and remote sessions happen there.
 
 You'll be assessed on a set of criteria during each sprint:
 
-![](https://media-protected.taiga.io/attachments/a/4/d/9/aa0ae47fbdbfdcd4856f5032c0f4a3c98eb9c0c459bba2b4ff88c7fc0146/image.png?token=aWYRIQ%3AkF0XLRKEEVxsoicDuxP13ACX6a_yPX3ysxCupvdzkmDoGpb6JxRrdA98k6NlQMHmx-rMHpZtArjuc8bn9GT7tA#_taiga-refresh=wikipage:3949430)
+<img width="1471" height="318" alt="image" src="https://github.com/user-attachments/assets/66ca3df8-4d3a-4530-9b68-cdf1f1e08152" />
 
 * * *
 
