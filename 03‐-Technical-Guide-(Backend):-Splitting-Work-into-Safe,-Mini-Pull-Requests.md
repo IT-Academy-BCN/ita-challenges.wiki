@@ -49,8 +49,9 @@ Trabajamos con dos tipos de PR:
 ## 🧪 EJEMPLOS INTRODUCTORIOS (rápidos)
 
 ### PRs independientes (cambio compatible)
-**Caso:** `GET /challenges/{id}` debe devolver **404** si no existe (ahora da 500).  
-**Rama:** `fix/CHL-210-get-by-id-404`
+**Issue:** `#210` — CHALLENGES – GET /v1/challenges/{id} debe devolver 404 si no existe  
+**Rama:** `fix/210-get-by-id-404`  
+**Título PR:** `fix: #210 GET /challenges/{id} devuelve 404 si no existe`
 
 **Alcance (1 PR):**
 - Ajustar caso de uso: si no existe, lanzar `NotFoundException`.
@@ -62,14 +63,29 @@ Trabajamos con dos tipos de PR:
 ---
 
 ### PRs relacionadas (stacked) — nuevo endpoint
-**Caso:** `POST /v1/favorites/{challengeId}`
 
-**Pila de PRs:**
-1. **[1/3]** `feat/FAV-145-01-setup` — contrato (DTO/OpenAPI) + controller **con flag OFF** + test que confirma ruta oculta.
-2. **[2/3]** `feat/FAV-145-02-happy` — caso de uso + adapter **stub** (in-memory) + tests.
-3. **[3/3]** `feat/FAV-145-03-persist` — repo/índices **additive**, validaciones y errores + tests.
+NOTA: La **Issue es la tarea** del kanban de GitHub.
 
-**Deploy-safe:** cada PR puede mergearse sin romper nada; el feature permanece oculto con el **flag OFF**.
+**Issue:** `#123` — FAVORITES – crear `POST /v1/favorites/{challengeId}`
+
+**Pila de PRs y nombres:**
+
+1) **[1/3]**  
+   - **Rama:** `feat/123-01-favorite-setup`  
+   - **Título PR:** `[1/3] #123 Favorites — setup, contrato y flag (OFF)`  
+   - **Alcance:** contrato (DTO/OpenAPI) + controller con **flag OFF** + test que confirma ruta oculta.
+
+2) **[2/3]**  
+   - **Rama:** `feat/123-02-happy-path`  
+   - **Título PR:** `[2/3] #123 Favorites — happy path vertical (stub)`  
+   - **Alcance:** caso de uso + adapter **stub** (in-memory) + tests.
+
+3) **[3/3]**  
+   - **Rama:** `feat/123-03-persist`  
+   - **Título PR:** `[3/3] #123 Favorites — persistencia e índices`  
+   - **Alcance:** repo/índices **additive**, validaciones y errores + tests.
+
+**Deploy-safe:** cada PR se puede mergear sin romper nada; el feature permanece oculto con el **flag OFF**.
 
 ## 🔧 PROCEDIMIENTO GIT (INDISPENSABLE)
 
