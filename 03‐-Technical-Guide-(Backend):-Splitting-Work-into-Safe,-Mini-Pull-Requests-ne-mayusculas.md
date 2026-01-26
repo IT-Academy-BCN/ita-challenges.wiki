@@ -18,9 +18,12 @@ Usamos **feature flags** (OFF por defecto) o **versionado de API** para evitar e
 
 ## 🧩 CONTEXTO & CASUÍSTICAS
 
-Este repo es una **API REST** sin terceros. Nuestro trabajo típico:
-- Nuevos endpoints
-- Refactors de endpoints
+En esta guía nos centraremos en los dos casos que más hacemos hoy:
+
+1) **Nuevos endpoints**
+2) **Refactor de endpoints existentes**
+
+Si más adelante detectamos otros tipos de cambio (migraciones de DB complejas, performance, etc.), los añadiremos como anexo.
 
 Trabajamos con dos tipos de PR:
 
@@ -33,6 +36,30 @@ Trabajamos con dos tipos de PR:
 - Úsalas para trabajo **secuencial** (p. ej., nuevo endpoint en 2–3 pasos).  
 - Regla: si hoy se mergea la PR #1, `develop` sigue estable y sin rutas a medias.
 
+## 🌍 ENTORNOS (HOY → MAÑANA)
+
+**Hoy**
+- Único entorno: `develop`.
+- Los **feature flags están OFF por defecto**. Para probar un feature a medias, activa el flag **en local** (o en un entorno de preview si existe).
+
+**Mañana (cuando migremos a AWS)**
+- `develop` → **Develop**, `main` → **Staging**; promoción a **Prod** por tag/release.
+- La forma de trocear PRs **no cambia**; solo añadimos promociones entre entornos y flags por entorno.
+
+## 🧪 EJEMPLOS INTRODUCTORIOS (rápidos)
+
+**PRs independientes (cambio compatible)**
+Caso: `GET /challenges/{id}` debe devolver **404** si no existe (ahora da 500).
+Rama: `fix/CHL-210-get-by-id-404`
+Alcance (1 PR): ajustar caso de uso + mapear excepción a 404 con `@ControllerAdvice` + tests (unidad e integración).
+Deploy-safe: sin endpoints nuevos ni cambios de contrato/DB.
+
+**PRs relacionadas (stacked) — nuevo endpoint**
+Caso: `POST /v1/favorites/{challengeId}`
+[1/3] `feat/FAV-145-01-setup` → contrato + controller **con flag OFF** + test que confirma ruta oculta.
+[2/3] `feat/FAV-145-02-happy` → caso de uso + adapter **stub** + tests.
+[3/3] `feat/FAV-145-03-persist` → repo/índices **additive**, validaciones, errores + tests.
+Deploy-safe: cada PR se puede mergear sin romper nada; el feature permanece oculto.
 
 
 
