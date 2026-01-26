@@ -114,4 +114,3 @@ NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 - **Títulos PR (stack):** `[N/M] #<ISSUE> <resumen>` → ej. `[2/3] #123 Favorites — happy path`
 - **Naming recomendado:** `feat/<ISSUE>-01-setup`, `feat/<ISSUE>-02-happy-path`, `feat/<ISSUE>-03-persist`
-- **ISSUE = tarea de GitHub:** referencia `#<ISSUE>` (o `org/repo#<ISSUE>` si es cross-repo) en ramas, PRs y commits.
