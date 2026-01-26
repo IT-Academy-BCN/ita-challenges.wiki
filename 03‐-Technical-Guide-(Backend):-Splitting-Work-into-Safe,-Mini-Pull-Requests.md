@@ -48,6 +48,8 @@ Trabajamos con dos tipos de PR:
 
 ## 🧪 EJEMPLOS INTRODUCTORIOS (rápidos)
 
+NOTA: La **Issue es la tarea** del kanban de GitHub.
+
 ### PRs independientes (cambio compatible)
 **Issue:** `#210` — CHALLENGES – GET /v1/challenges/{id} debe devolver 404 si no existe  
 **Rama:** `fix/210-get-by-id-404`  
@@ -63,8 +65,6 @@ Trabajamos con dos tipos de PR:
 ---
 
 ### PRs relacionadas (stacked) — nuevo endpoint
-
-NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 **Issue:** `#123` — FAVORITES – crear `POST /v1/favorites/{challengeId}`
 
