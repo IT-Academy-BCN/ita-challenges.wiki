@@ -61,6 +61,16 @@ Caso: `POST /v1/favorites/{challengeId}`
 [3/3] `feat/FAV-145-03-persist` → repo/índices **additive**, validaciones, errores + tests.
 Deploy-safe: cada PR se puede mergear sin romper nada; el feature permanece oculto.
 
+## 🔀 PROCEDIMIENTO GIT (INDISPENSABLE)
 
+**PRs independientes**
+- Base: `develop`
+- Títulos: `feat|fix|refactor: <TICKET> <resumen>`
+- Reglas: CI verde; descripción con `curl` de prueba y plan de rollback.
 
+**PRs relacionadas (stacked)**
+- `[1/N]` base `develop`; `[2/N]` base `[1/N]`, etc.
+- Al mergear `[1/N]`: cambiar base de `[2/N]` a `develop`, **rebase** y `--force-with-lease`.
+- Títulos: `[N/M] <TICKET> <resumen>` (ej. `[2/3] FAV-145 happy path`)
+- Naming recomendado: `feat/<TICKET>-01-setup`, `-02-happy`, `-03-persist`.
 
