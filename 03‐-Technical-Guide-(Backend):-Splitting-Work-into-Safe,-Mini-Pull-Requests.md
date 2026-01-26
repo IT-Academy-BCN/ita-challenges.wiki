@@ -51,14 +51,14 @@ Trabajamos con dos tipos de PR:
 NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 ### PRs independientes (cambio compatible)
-**Issue:** `#210` — CHALLENGES – GET /v1/challenges/{id} debe devolver 404 si no existe  
+**Issue:** #210 — CHALLENGES – GET /itachallenge/api/v1/challenge/challenges/{challengeId} debe devolver 404 si no existe
 **Rama:** `fix/210-get-by-id-404`  
 **Título PR:** `fix: #210 GET /challenges/{id} devuelve 404 si no existe`
 
 **Alcance (1 PR):**
 - Ajustar caso de uso: si no existe, lanzar `NotFoundException`.
 - Mapear `NotFoundException` → **404** con `@ControllerAdvice`.
-- Tests: unidad (use case) + integración (WebTestClient).
+- Tests: **integración (WebTestClient) obligatoria**; **unitarios** solo si se modifica la lógica del service o el mapeo global de errores.
 
 **Deploy-safe:** sin endpoints nuevos ni cambios de contrato/DB.
 
@@ -66,38 +66,52 @@ NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 ### PRs relacionadas (stacked) — nuevo endpoint
 
-**Issue:** `#123` — FAVORITES – crear `POST /v1/favorites/{challengeId}`
+**Issue:** `#123` — FAVORITES – crear `POST /itachallenge/api/v1/challenge/favorites/{challengeId}`
 
 **Pila de PRs y nombres:**
 
 1) **[1/3]**  
    - **Rama:** `feat/123-01-favorite-setup`  
-   - **Título PR:** `[1/3] #123 Favorites — setup, contrato y flag (OFF)`  
-   - **Alcance:** contrato (DTO/OpenAPI) + controller con **flag OFF** + test que confirma ruta oculta.
+   - **Título PR:** `[1/3] #123 Favorites — setup y contrato`  
+   - **Alcance:**  
+     - Contrato (OpenAPI/DTO si aplica).  
+     - Controller **stub** (sin lógica real) y **sin exponer funcionalidad al usuario**.  
+     - **Test de integración**: confirma que el endpoint **no está operativo** todavía (deploy-safe).
 
 2) **[2/3]**  
    - **Rama:** `feat/123-02-happy-path`  
-   - **Título PR:** `[2/3] #123 Favorites — happy path vertical (stub)`  
-   - **Alcance:** caso de uso + adapter **stub** (in-memory) + tests.
+   - **Título PR:** `[2/3] #123 Favorites — happy path vertical (stub repo)`  
+   - **Alcance:**  
+     - Caso de uso + **adapter stub** (in-memory) para flujo mínimo.  
+     - **Tests**: unidad (use case) + integración (status 201/204 y contrato HTTP).
 
 3) **[3/3]**  
    - **Rama:** `feat/123-03-persist`  
    - **Título PR:** `[3/3] #123 Favorites — persistencia e índices`  
-   - **Alcance:** repo/índices **additive**, validaciones y errores + tests.
+   - **Alcance:**  
+     - Repositorio real + **índices** (**additive**).  
+     - Validaciones y manejo de errores (duplicados, ids inválidos).  
+     - **Tests**: repositorio + integración.
 
-**Deploy-safe:** cada PR se puede mergear sin romper nada; el feature permanece oculto con el **flag OFF**.
+**Deploy-safe:** cada PR se puede mergear sin romper nada ni dejar la funcionalidad a medias para el usuario.
 
 ## 🔧 PROCEDIMIENTO GIT (INDISPENSABLE)
 
 ### PRs independientes
 - **Base:** `develop`
-- **Títulos:** `feat|fix|refactor: <TICKET> <resumen>`
-- **Reglas:** CI verde; descripción con `curl` de prueba y plan de rollback.
+- **Rama:** `<type>/<ISSUE>-<slug>` → ej. `fix/210-get-by-id-404`
+- **Título PR:** `<type>: #<ISSUE> <resumen>` → ej. `fix: #210 GET ... 404`
+- **Reglas:** CI verde; descripción con `curl` y plan de rollback.
 
 ### PRs relacionadas (stacked)
-1. Abre **[1/N]** contra `develop`.
-2. Abre **[2/N]** contra **[1/N]**, etc.
-3. Al mergear **[1/N]**: cambia la base de **[2/N]** a `develop`, haz **rebase** y `--force-with-lease`.
+1) Abre **[1/N]** desde `develop`  
+   - **Rama:** `feat/<ISSUE>-01-<slug>` → ej. `feat/123-01-favorite-setup`  
+   - **Título PR:** `[1/N] #<ISSUE> <resumen>`
+2) Abre **[2/N]** desde la rama anterior (base = **[1/N]**)  
+   - **Rama:** `feat/<ISSUE>-02-<slug>` → ej. `feat/123-02-happy-path`
+3) Al mergear **[1/N]**  
+   - Cambia la base de **[2/N]** a `develop`, `git rebase`, `git push --force-with-lease`.
 
-- **Títulos:** `[N/M] <TICKET> <resumen>` (ej.: `[2/3] FAV-145 happy path`)
-- **Naming recomendado:** `feat/<TICKET>-01-setup`, `feat/<TICKET>-02-happy`, `feat/<TICKET>-03-persist`
+- **Títulos PR (stack):** `[N/M] #<ISSUE> <resumen>` → ej. `[2/3] #123 Favorites — happy path`
+- **Naming recomendado:** `feat/<ISSUE>-01-setup`, `feat/<ISSUE>-02-happy-path`, `feat/<ISSUE>-03-persist`
+- **ISSUE = tarea de GitHub:** referencia `#<ISSUE>` (o `org/repo#<ISSUE>` si es cross-repo) en ramas, PRs y commits.
