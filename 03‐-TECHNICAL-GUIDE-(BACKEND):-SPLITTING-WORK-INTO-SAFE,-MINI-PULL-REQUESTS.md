@@ -4,8 +4,8 @@ Esta guía explica **cómo trocear cualquier tarea en Mini Pull Requests** para 
 
 Distinguimos dos casuísticas que se detallaran más adelante:
 
-1.—**PRs independientes**
-2.-**PRs relacionadas (stacked)**
+1. **PRs independientes**
+2. **PRs relacionadas (stacked)**
 
 ## 🎯 OBJECTIVES 
 
