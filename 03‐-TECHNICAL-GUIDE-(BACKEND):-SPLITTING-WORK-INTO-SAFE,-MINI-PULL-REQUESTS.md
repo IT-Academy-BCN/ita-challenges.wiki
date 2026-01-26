@@ -1,4 +1,4 @@
-**🧾 INTRODUCCIÓN**
+## 🧾 INTRODUCCIÓN**
 
 Esta guía explica **cómo trocear cualquier tarea en Mini Pull Requests** para que cada merge a `develop` sea **seguro (deploy-safe)**, fácil de revisar y no deje **código muerto**. 
 
