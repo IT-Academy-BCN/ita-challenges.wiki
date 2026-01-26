@@ -48,29 +48,40 @@ Trabajamos con dos tipos de PR:
 
 ## 🧪 EJEMPLOS INTRODUCTORIOS (rápidos)
 
-**PRs independientes (cambio compatible)**
-Caso: `GET /challenges/{id}` debe devolver **404** si no existe (ahora da 500).
-Rama: `fix/CHL-210-get-by-id-404`
-Alcance (1 PR): ajustar caso de uso + mapear excepción a 404 con `@ControllerAdvice` + tests (unidad e integración).
-Deploy-safe: sin endpoints nuevos ni cambios de contrato/DB.
+### PRs independientes (cambio compatible)
+**Caso:** `GET /challenges/{id}` debe devolver **404** si no existe (ahora da 500).  
+**Rama:** `fix/CHL-210-get-by-id-404`
 
-**PRs relacionadas (stacked) — nuevo endpoint**
-Caso: `POST /v1/favorites/{challengeId}`
-[1/3] `feat/FAV-145-01-setup` → contrato + controller **con flag OFF** + test que confirma ruta oculta.
-[2/3] `feat/FAV-145-02-happy` → caso de uso + adapter **stub** + tests.
-[3/3] `feat/FAV-145-03-persist` → repo/índices **additive**, validaciones, errores + tests.
-Deploy-safe: cada PR se puede mergear sin romper nada; el feature permanece oculto.
+**Alcance (1 PR):**
+- Ajustar caso de uso: si no existe, lanzar `NotFoundException`.
+- Mapear `NotFoundException` → **404** con `@ControllerAdvice`.
+- Tests: unidad (use case) + integración (WebTestClient).
 
-## 🔀 PROCEDIMIENTO GIT (INDISPENSABLE)
+**Deploy-safe:** sin endpoints nuevos ni cambios de contrato/DB.
 
-**PRs independientes**
-- Base: `develop`
-- Títulos: `feat|fix|refactor: <TICKET> <resumen>`
-- Reglas: CI verde; descripción con `curl` de prueba y plan de rollback.
+---
 
-**PRs relacionadas (stacked)**
-- `[1/N]` base `develop`; `[2/N]` base `[1/N]`, etc.
-- Al mergear `[1/N]`: cambiar base de `[2/N]` a `develop`, **rebase** y `--force-with-lease`.
-- Títulos: `[N/M] <TICKET> <resumen>` (ej. `[2/3] FAV-145 happy path`)
-- Naming recomendado: `feat/<TICKET>-01-setup`, `-02-happy`, `-03-persist`.
+### PRs relacionadas (stacked) — nuevo endpoint
+**Caso:** `POST /v1/favorites/{challengeId}`
 
+**Pila de PRs:**
+1. **[1/3]** `feat/FAV-145-01-setup` — contrato (DTO/OpenAPI) + controller **con flag OFF** + test que confirma ruta oculta.
+2. **[2/3]** `feat/FAV-145-02-happy` — caso de uso + adapter **stub** (in-memory) + tests.
+3. **[3/3]** `feat/FAV-145-03-persist` — repo/índices **additive**, validaciones y errores + tests.
+
+**Deploy-safe:** cada PR puede mergearse sin romper nada; el feature permanece oculto con el **flag OFF**.
+
+## 🔧 PROCEDIMIENTO GIT (INDISPENSABLE)
+
+### PRs independientes
+- **Base:** `develop`
+- **Títulos:** `feat|fix|refactor: <TICKET> <resumen>`
+- **Reglas:** CI verde; descripción con `curl` de prueba y plan de rollback.
+
+### PRs relacionadas (stacked)
+1. Abre **[1/N]** contra `develop`.
+2. Abre **[2/N]** contra **[1/N]**, etc.
+3. Al mergear **[1/N]**: cambia la base de **[2/N]** a `develop`, haz **rebase** y `--force-with-lease`.
+
+- **Títulos:** `[N/M] <TICKET> <resumen>` (ej.: `[2/3] FAV-145 happy path`)
+- **Naming recomendado:** `feat/<TICKET>-01-setup`, `feat/<TICKET>-02-happy`, `feat/<TICKET>-03-persist`
