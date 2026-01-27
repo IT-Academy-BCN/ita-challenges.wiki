@@ -6,7 +6,7 @@ Esta guía explica **cómo trocear tareas en Mini Pull Requests** para que cada 
 2. **PRs relacionadas (stacked)**
 
 Para evitar exponer funcionalidades a medias:
-- **Hoy** (sin feature flags): usamos **contract-first** y/o devolvemos **501** en [1/3] (o **stub funcional** si FE está bloqueado).
+- **Hoy** (sin feature flags): usamos **contract-first** y/o devolvemos **501** (o **stub funcional** si FE está bloqueado).
 - **Mañana** (cuando dispongamos de feature flags): las usaremos **OFF por defecto** para desarrollar de forma incremental sin exponer la feature.
 
 ## 🎯 OBJETIVOS
