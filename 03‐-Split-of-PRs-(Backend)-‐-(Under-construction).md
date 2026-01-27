@@ -116,30 +116,107 @@ NOTA: La **Issue es la tarea** del kanban de GitHub.
 - **Naming recomendado:** `feat/<ISSUE>-01-setup`, `feat/<ISSUE>-02-happy-path`, `feat/<ISSUE>-03-persist`
 
 ## 🧪 EJEMPLO DETALLADO — PRs STACKED (1/3, 2/3, 3/3)
+### Ejemplo que engloba POST / GET / DELETE en 3 PRs stacked
 
-Ejemplo que engloba POST / GET / DELETE en 3 PRs stacked
-
-**Objetivo:** que el ejemplo sirva para **crear**, **listar** y **eliminar** (CRUD mínimo) y desbloquee al Front desde el inicio.
+**Objetivo:** que el ejemplo sirva para **crear**, **listar** y **eliminar** (CRUD mínimo) y gestione el desbloqueo del Front.
 
 ### Endpoints del ejemplo
-- `POST /itachallenge/api/v1/challenge/favorites/{challengeId}` → añade favorito
-- `GET /itachallenge/api/v1/challenge/favorites` → lista favoritos
+- `POST   /itachallenge/api/v1/challenge/favorites/{challengeId}` → añade favorito
+- `GET    /itachallenge/api/v1/challenge/favorites` → lista favoritos
 - `DELETE /itachallenge/api/v1/challenge/favorites/{challengeId}` → elimina favorito
 
-## [0] Contract agreement (antes de empezar a implementar)
+---
 
+## [0] Contract agreement (antes de empezar a implementar)
 Acordar con Front:
-- Status codes (mínimos):
+
+**Status codes (mínimos):**
 - POST: `201` (ok)
-- GET: `200` (lista) o `204` (si vacío, si esa es vuestra convención)
+- GET: `200` (lista) o `204` (si vacío, según convención)
 - DELETE: `204` (ok)
-- Errores:
+
+**Errores:**
 - `400` invalid params
 - `404` not found (si challenge no existe / favorito no existe)
 - `409` conflict (duplicado en POST)
-- DTOs: qué devuelve el GET (lista de ids o lista de objetos)
 
+**DTOs:**
+- Qué devuelve el GET (lista de ids o lista de objetos)
 
+> Resultado esperado: la Issue queda con ejemplos `curl`, ejemplos JSON y reglas de status codes.
 
+---
 
+## ✅ Decisión en [1/3]: 501 vs Stub funcional
+**Por defecto** el [1/3] es *contract-only* y devuelve **501 Not Implemented** (endpoint existe, pero aún no hay lógica).
 
+**Excepción (cuando FE está bloqueado por integración):**
+se permite un **stub funcional** (sin DB) que responda **201/200/204** con el *shape* acordado.
+
+**Requisito si se usa stub funcional:**
+- Indicarlo explícitamente en la PR: `STUB: no persistence yet`
+- Listar limitaciones (sin DB, se pierde al reiniciar, validaciones mínimas, etc.)
+
+---
+
+## 🧱 [1/3] Contrato + endpoints + tests de contrato
+**Rama:** `feat/<ISSUE>-01-favorites-contract`  
+**Base:** `develop`  
+**PR title:** `[1/3] #<ISSUE> Favorites — contract + endpoints`
+
+### Qué incluye
+- Añadir los 3 endpoints (POST/GET/DELETE) en el controller
+- Añadir anotaciones OpenAPI (`@Operation`, `@ApiResponse`, `@Schema`)
+- Añadir DTOs mínimos (si aplican)
+- Añadir tests de integración para validar contrato y status codes
+
+### Comportamiento
+- **Opción A (por defecto):** devolver `501` en los 3 endpoints (contract-only)
+- **Opción B (si FE está bloqueado):** stub funcional (sin DB) devolviendo `201/200/204`
+
+### Qué valida el test (mínimo)
+- POST devuelve `501` (o `201` si stub funcional)
+- GET devuelve `501` (o `200/204` si stub funcional)
+- DELETE devuelve `501` (o `204` si stub funcional)
+
+---
+
+## 🧩 [2/3] Use case + validaciones + errores principales
+**Rama:** `feat/<ISSUE>-02-favorites-usecase`  
+**Base:** `feat/<ISSUE>-01-favorites-contract`  
+**PR title:** `[2/3] #<ISSUE> Favorites — use case + validations`
+
+### Qué incluye
+- Caso de uso real (application/service)
+- Validaciones y errores:
+  - POST duplicado → `409`
+  - DELETE inexistente → `404`
+  - parámetros inválidos → `400`
+- Mantener el contrato HTTP acordado
+- Tests: unitarios (si aplica) + integración (status y contrato)
+
+> Nota: aquí todavía puede seguir sin DB, usando una interfaz de repo y una implementación temporal.
+
+---
+
+## 🗄️ [3/3] Persistencia real + índices + hardening
+**Rama:** `feat/<ISSUE>-03-favorites-persist`  
+**Base:** `feat/<ISSUE>-02-favorites-usecase`  
+**PR title:** `[3/3] #<ISSUE> Favorites — persistence + indexes`
+
+### Qué incluye
+- Repositorio real (Mongo/JPA)
+- Índices (solo additive)
+- Ajustes finales (errores/edge cases)
+- Tests de persistencia + integración
+
+---
+
+## 🔁 Rebase al mergear (evitar arrastrar cambios)
+Cuando se mergea `[1/3]` en `develop`, rebasea `[2/3]` contra `develop`:
+
+```bash
+git checkout feat/123-02-favorites-usecase
+git fetch origin
+git rebase origin/develop
+git push --force-with-lease
