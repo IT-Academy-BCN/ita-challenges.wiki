@@ -5,7 +5,9 @@ Esta guía explica **cómo trocear tareas en Mini Pull Requests** para que cada 
 1. **PRs independientes**
 2. **PRs relacionadas (stacked)**
 
-Usamos **feature flags** (OFF por defecto) o **versionado de API** para evitar exponer funcionalidades a medias. La guía vale **hoy** (solo `develop`) y seguirá valiendo **mañana** cuando tengamos `develop` / `staging` / `main`.
+Para evitar exponer funcionalidades a medias:
+- **Hoy** (sin feature flags): usamos **contract-first** y/o devolvemos **501** en [1/3] (o **stub funcional** si FE está bloqueado).
+- **Mañana** (cuando dispongamos de feature flags): las usaremos **OFF por defecto** para desarrollar de forma incremental sin exponer la feature.
 
 ## 🎯 OBJETIVOS
 
@@ -36,15 +38,15 @@ Trabajamos con dos tipos de PR:
 - Úsalas para trabajo **secuencial** (p. ej., nuevo endpoint en 2–3 pasos).  
 - Regla: si hoy se mergea la PR #1, `develop` sigue estable y sin rutas a medias.
 
-## 🌍 ENTORNOS (HOY → MAÑANA)
+🌍 ENTORNOS (HOY → MAÑANA)
 
 **Hoy**
 - Único entorno: `develop`.
-- Los **feature flags están OFF por defecto**. Para probar un feature a medias, activa el flag **en local** (o en un entorno de preview si existe).
+- No tenemos feature flags: aplicamos **contract-first + PRs stacked** y, si hace falta, **501 vs stub funcional** según el bloqueo del FE.
 
-**Mañana (cuando migremos a AWS)**
-- `develop` → **Develop**, `main` → **Staging**; promoción a **Prod** por tag/release.
-- La forma de trocear PRs **no cambia**; solo añadimos promociones entre entornos y flags por entorno.
+**Mañana (AWS)**
+- `develop` → Develop, `main` → Staging; promoción a Prod por tag/release.
+- Aquí sí podremos añadir **feature flags por entorno** (OFF por defecto).
 
 ## 🧪 EJEMPLOS INTRODUCTORIOS (rápidos)
 
