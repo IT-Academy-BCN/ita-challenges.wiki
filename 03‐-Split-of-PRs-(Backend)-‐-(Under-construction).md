@@ -117,3 +117,29 @@ NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 ## 🧪 EJEMPLO DETALLADO — PRs STACKED (1/3, 2/3, 3/3)
 
+Ejemplo que engloba POST / GET / DELETE en 3 PRs stacked
+
+**Objetivo:** que el ejemplo sirva para **crear**, **listar** y **eliminar** (CRUD mínimo) y desbloquee al Front desde el inicio.
+
+### Endpoints del ejemplo
+- `POST /itachallenge/api/v1/challenge/favorites/{challengeId}` → añade favorito
+- `GET /itachallenge/api/v1/challenge/favorites` → lista favoritos
+- `DELETE /itachallenge/api/v1/challenge/favorites/{challengeId}` → elimina favorito
+
+## [0] Contract agreement (antes de empezar a implementar)
+
+Acordar con Front:
+- Status codes (mínimos):
+- POST: `201` (ok)
+- GET: `200` (lista) o `204` (si vacío, si esa es vuestra convención)
+- DELETE: `204` (ok)
+- Errores:
+- `400` invalid params
+- `404` not found (si challenge no existe / favorito no existe)
+- `409` conflict (duplicado en POST)
+- DTOs: qué devuelve el GET (lista de ids o lista de objetos)
+
+
+
+
+
