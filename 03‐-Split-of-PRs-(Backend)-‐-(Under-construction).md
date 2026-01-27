@@ -114,3 +114,32 @@ NOTA: La **Issue es la tarea** del kanban de GitHub.
 
 - **Títulos PR (stack):** `[N/M] #<ISSUE> <resumen>` → ej. `[2/3] #123 Favorites — happy path`
 - **Naming recomendado:** `feat/<ISSUE>-01-setup`, `feat/<ISSUE>-02-happy-path`, `feat/<ISSUE>-03-persist`
+
+##🧪 EJEMPLO DETALLADO — PRs STACKED (1/3, 2/3, 3/3)
+
+Issue: #123 — FAVORITES: POST /itachallenge/api/v1/challenge/favorites/{challengeId}
+Objetivo: dividir en 3 mini PRs deploy-safe.
+
+Reglas del ejemplo
+
+Cada PR compila y pasa CI.
+
+Cada PR es deploy-safe: no expone la funcionalidad completa hasta el final.
+
+PR pequeña: 100–300 LOC, ≤6–8 ficheros.
+
+✅ [1/3] Contrato + Controller stub (sin funcionalidad real)
+
+Rama: feat/123-01-favorites-contract
+Base: develop
+Qué incluye:
+
+DTOs / OpenAPI (si aplica)
+
+Endpoint en controller pero protegido:
+
+devuelve 501 Not Implemented o 404 (según convención)
+
+o está detrás de feature flag OFF
+
+Test de integración que valida que aún no está operativo (deploy-safe)
