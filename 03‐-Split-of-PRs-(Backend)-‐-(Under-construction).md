@@ -160,12 +160,13 @@ se permite un **stub funcional** (sin DB) que responda **201/200/204** con el *s
 ---
 
 ## 🧱 [1/3] Contrato + endpoints + tests de contrato
+
 **Rama:** `feat/<ISSUE>-01-favorites-contract`  
 **Base:** `develop`  
 **PR title:** `[1/3] #<ISSUE> Favorites — contract + endpoints`
 
 ### Qué incluye
-- Añadir los 3 endpoints (POST/GET/DELETE) en el controller
+- Añadir endpoint (POST/GET/DELETE) en el controller
 - Añadir anotaciones OpenAPI (`@Operation`, `@ApiResponse`, `@Schema`)
 - Añadir DTOs mínimos (si aplican)
 - Añadir tests de integración para validar contrato y status codes
@@ -182,11 +183,13 @@ se permite un **stub funcional** (sin DB) que responda **201/200/204** con el *s
 ---
 
 ## 🧩 [2/3] Use case + validaciones + errores principales
+
 **Rama:** `feat/<ISSUE>-02-favorites-usecase`  
 **Base:** `feat/<ISSUE>-01-favorites-contract`  
 **PR title:** `[2/3] #<ISSUE> Favorites — use case + validations`
 
 ### Qué incluye
+
 - Caso de uso real (application/service)
 - Validaciones y errores:
   - POST duplicado → `409`
@@ -200,19 +203,21 @@ se permite un **stub funcional** (sin DB) que responda **201/200/204** con el *s
 ---
 
 ## 🗄️ [3/3] Persistencia real + índices + hardening
+
 **Rama:** `feat/<ISSUE>-03-favorites-persist`  
 **Base:** `feat/<ISSUE>-02-favorites-usecase`  
 **PR title:** `[3/3] #<ISSUE> Favorites — persistence + indexes`
 
 ### Qué incluye
+
 - Repositorio real (Mongo/JPA)
-- Índices (solo additive)
 - Ajustes finales (errores/edge cases)
 - Tests de persistencia + integración
 
 ---
 
 ## 🔁 Rebase al mergear (evitar arrastrar cambios)
+
 Cuando se mergea `[1/3]` en `develop`, rebasea `[2/3]` contra `develop`:
 
 ```bash
