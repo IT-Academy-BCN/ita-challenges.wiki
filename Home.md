@@ -2,7 +2,6 @@
 
 This wiki is the official documentation for the ita-challenges project, developed during the IT Academy Projects phase.
 
----
 
 ## Evaluation
 
@@ -26,7 +25,6 @@ It goes without saying, but let’s be explicit: **Task delivery is mandatory**.
 
 We aren't looking for "peaks" of brilliance; we are looking for a solid, consistent baseline. Keep it professional, keep it balanced, and get your work in.
 
----
 
 ## Project Phase Goal
 
