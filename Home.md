@@ -2,11 +2,6 @@
 
 This wiki is the official documentation for the ita-challenges project, developed during the IT Academy Projects phase.
 
-ITA Challenges is a coding challenges platform where:
-- Mentors create challenges (statement, solution, difficulty, language, topic).
-- Students can search, filter, and solve challenges to practice.
-- In the future, gamification features will be added.
-
 ---
 
 ## Evaluation
@@ -43,6 +38,3 @@ The main goal is not only to code, but to **learn how to work in a real developm
 - Managing uncertainty and technical debt
 
 
-## 🚀 Final Objective
-
-Prepare you to join a **real software development team** from day one.
