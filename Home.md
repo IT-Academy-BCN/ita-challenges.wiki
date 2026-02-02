@@ -1,3 +1,14 @@
+## ITA Challenges – Project Wiki
+
+This wiki is the official documentation for the ita-challenges project, developed during the IT Academy Projects phase.
+
+ITA Challenges is a coding challenges platform where:
+- Mentors create challenges (statement, solution, difficulty, language, topic).
+- Students can search, filter, and solve challenges to practice.
+- In the future, gamification features will be added.
+
+---
+
 ## Evaluation
 
 Welcome to the team! Before we dive into the code, we need to align on how success is measured in this project.
@@ -20,18 +31,9 @@ It goes without saying, but let’s be explicit: **Task delivery is mandatory**.
 
 We aren't looking for "peaks" of brilliance; we are looking for a solid, consistent baseline. Keep it professional, keep it balanced, and get your work in.
 
-## 👋 ITA Challenges – Project Wiki
-
-This wiki is the ****official documentation for the ita-challenges project, developed during the IT Academy Projects phase.
-
-ITA Challenges is a coding challenges platform where:
-- Mentors create challenges (statement, solution, difficulty, language, topic).
-- Students can search, filter, and solve challenges to practice.
-- In the future, gamification features will be added.
-
 ---
 
-## 🎯 Project Phase Goal
+## Project Phase Goal
 
 The main goal is not only to code, but to **learn how to work in a real development team**:
 - Scrum-based teamwork
@@ -40,7 +42,6 @@ The main goal is not only to code, but to **learn how to work in a real developm
 - Proper use of **Git and Pull Requests**
 - Managing uncertainty and technical debt
 
----
 
 ## 🚀 Final Objective
 
